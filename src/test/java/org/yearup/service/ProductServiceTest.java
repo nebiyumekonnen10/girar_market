@@ -5,6 +5,7 @@ import org.yearup.models.Product;
 import org.yearup.repository.ProductRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
@@ -37,5 +38,35 @@ class ProductServiceTest
         // assert
         assertEquals(2, actual.size(),
                 "Because searching without filters should return all products.");
+    }
+
+    @Test
+    public void update_shouldSave_newStockQuantity()
+    {
+        // arrange
+        ProductRepository productRepository = mock(ProductRepository.class);
+        ProductService productService = new ProductService(productRepository);
+
+        Product existingProduct = new Product();
+        existingProduct.setProductId(1);
+        existingProduct.setName("Organic Bananas");
+        existingProduct.setStock(100);
+
+        Product updatedProduct = new Product();
+        updatedProduct.setName("Organic Bananas");
+        updatedProduct.setStock(75);
+
+        when(productRepository.findById(1))
+                .thenReturn(Optional.of(existingProduct));
+
+        when(productRepository.save(existingProduct))
+                .thenReturn(existingProduct);
+
+        // act
+        Product actual = productService.update(1, updatedProduct);
+
+        // assert
+        assertEquals(75, actual.getStock(),
+                "Because updating a product should save the new stock quantity.");
     }
 }
