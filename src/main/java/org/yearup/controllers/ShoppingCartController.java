@@ -1,3 +1,4 @@
+
 package org.yearup.controllers;
 
 import org.springframework.http.HttpStatus;
@@ -57,6 +58,7 @@ public class ShoppingCartController
         {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
+
         return cart;
     }
 
@@ -78,7 +80,14 @@ public class ShoppingCartController
         {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
+
         return cart;
+    }
+
+    @DeleteMapping("products/{productId}")
+    public ShoppingCart removeProduct(Principal principal, @PathVariable("productId") int productId)
+    {
+        return shoppingCartService.removeProduct(getUserId(principal), productId);
     }
 
     @DeleteMapping

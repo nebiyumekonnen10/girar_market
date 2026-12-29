@@ -1,3 +1,4 @@
+
 package org.yearup.service;
 
 import org.junit.jupiter.api.Test;
@@ -83,5 +84,92 @@ class ShoppingCartServiceTest
         assertTrue(service.clearCart(4).getItems().isEmpty());
         verify(rows).deleteByUserId(4);
         verify(rows, never()).deleteAll();
+    }
+
+    @Test
+    void removeExistingProduct()
+    {
+        CartItem row = existingItem();
+
+        doAnswer(invocation ->
+        {
+            when(rows.findByUserId(4)).thenReturn(List.of());
+            return null;
+        }).when(rows).delete(row);
+
+        ShoppingCart cart = service.removeProduct(4, 15);
+
+        verify(rows).delete(row);
+        assertTrue(cart.getItems().isEmpty());
+        assertEquals(0, BigDecimal.ZERO.compareTo(cart.getTotal()));
+    }
+
+    @Test
+    void removingProductPreservesOtherItems()
+    {
+        CartItem firstRow = existingItem();
+
+        Product secondProduct = new Product();
+        secondProduct.setProductId(20);
+        secondProduct.setPrice(new BigDecimal("4.99"));
+        when(products.getById(20)).thenReturn(secondProduct);
+
+        CartItem secondRow = new CartItem();
+        secondRow.setUserId(4);
+        secondRow.setProductId(20);
+        secondRow.setQuantity(1);
+
+        when(rows.findByUserId(4))
+                .thenReturn(List.of(firstRow, secondRow));
+
+        doAnswer(invocation ->
+        {
+            when(rows.findByUserId(4)).thenReturn(List.of(secondRow));
+            return null;
+        }).when(rows).delete(firstRow);
+
+        ShoppingCart cart = service.removeProduct(4, 15);
+
+        verify(rows).delete(firstRow);
+        verify(rows, never()).delete(secondRow);
+        verify(rows, never()).deleteByUserId(4);
+
+        assertEquals(1, cart.getItems().size());
+        assertEquals(1, cart.get(20).getQuantity());
+        assertEquals(new BigDecimal("4.99"), cart.getTotal());
+    }
+
+    @Test
+    void removingMissingProductKeepsCartUnchanged()
+    {
+        existingItem();
+
+        ShoppingCart cart = service.removeProduct(4, 9999);
+
+        verify(rows, never()).delete(any(CartItem.class));
+
+        assertEquals(1, cart.getItems().size());
+        assertEquals(2, cart.get(15).getQuantity());
+        assertEquals(new BigDecimal("7.98"), cart.getTotal());
+    }
+
+    @Test
+    void anotherUserCannotRemoveTheItem()
+    {
+        CartItem row = existingItem();
+
+        ShoppingCart otherCart = service.removeProduct(7, 15);
+
+        verify(rows).findByUserIdAndProductId(7, 15);
+        verify(rows, never()).delete(any(CartItem.class));
+        verify(rows, never()).deleteByUserId(anyInt());
+
+        assertTrue(otherCart.getItems().isEmpty());
+        assertEquals(2, row.getQuantity());
+
+        ShoppingCart originalCart = service.getByUserId(4);
+
+        assertEquals(2, originalCart.get(15).getQuantity());
+        assertEquals(new BigDecimal("7.98"), originalCart.getTotal());
     }
 }
