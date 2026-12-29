@@ -1,3 +1,4 @@
+
 package org.yearup.service;
 
 import org.springframework.stereotype.Service;
@@ -83,6 +84,19 @@ public class ShoppingCartService
 
         row.setQuantity(quantity);
         shoppingCartRepository.save(row);
+        return getByUserId(userId);
+    }
+
+    @Transactional
+    public ShoppingCart removeProduct(int userId, int productId)
+    {
+        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+
+        if (row != null)
+        {
+            shoppingCartRepository.delete(row);
+        }
+
         return getByUserId(userId);
     }
 
