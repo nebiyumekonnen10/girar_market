@@ -1,13 +1,16 @@
 package org.yearup.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.yearup.models.CartItem;
+import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
+import org.yearup.models.ShoppingCartItem;
 import org.yearup.repository.ShoppingCartRepository;
 
 @Service
 public class ShoppingCartService
 {
-    // a shopping cart is built from cart rows plus a product lookup for each row
     private final ShoppingCartRepository shoppingCartRepository;
     private final ProductService productService;
 
@@ -17,11 +20,76 @@ public class ShoppingCartService
         this.productService = productService;
     }
 
+    @Transactional(readOnly = true)
     public ShoppingCart getByUserId(int userId)
     {
-        // load the user's cart rows, look up each product, and build the ShoppingCart
-        return null;
+        ShoppingCart cart = new ShoppingCart();
+
+        for (CartItem row : shoppingCartRepository.findByUserId(userId))
+        {
+            Product product = productService.getById(row.getProductId());
+            if (product == null)
+            {
+                continue;
+            }
+
+            ShoppingCartItem item = new ShoppingCartItem();
+            item.setProduct(product);
+            item.setQuantity(row.getQuantity());
+            cart.add(item);
+        }
+
+        return cart;
     }
 
-    // add additional methods here
+    @Transactional
+    public ShoppingCart addProduct(int userId, int productId)
+    {
+        if (productService.getById(productId) == null)
+        {
+            return null;
+        }
+
+        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        if (row == null)
+        {
+            row = new CartItem();
+            row.setUserId(userId);
+            row.setProductId(productId);
+            row.setQuantity(1);
+        }
+        else
+        {
+            row.setQuantity(row.getQuantity() + 1);
+        }
+
+        shoppingCartRepository.save(row);
+        return getByUserId(userId);
+    }
+
+    @Transactional
+    public ShoppingCart updateQuantity(int userId, int productId, int quantity)
+    {
+        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        if (row == null)
+        {
+            return null;
+        }
+
+        if (quantity < 1)
+        {
+            throw new IllegalArgumentException("Quantity must be positive");
+        }
+
+        row.setQuantity(quantity);
+        shoppingCartRepository.save(row);
+        return getByUserId(userId);
+    }
+
+    @Transactional
+    public ShoppingCart clearCart(int userId)
+    {
+        shoppingCartRepository.deleteByUserId(userId);
+        return getByUserId(userId);
+    }
 }
