@@ -7,6 +7,17 @@ public record PosOrderItemDto(
         String productName,
         int quantity,
         BigDecimal unitPrice,
-        BigDecimal lineTotal
+        BigDecimal lineTotal,
+        String customization
 ) {
+    public PosOrderItemDto(
+            int productId,
+            String productName,
+            int quantity,
+            BigDecimal unitPrice,
+            BigDecimal lineTotal) {
+
+        this(productId, productName, quantity,
+                unitPrice, lineTotal, null);
+    }
 }

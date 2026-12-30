@@ -53,7 +53,33 @@ public class OrderService
                 throw new CheckoutException("Check the products and quantities in your cart.");
             }
 
-            lines.save(new OrderLineItem(order.getOrderId(), product, item.getQuantity()));
+            if (product.isRestaurant())
+            {
+                if (item.getCustomUnitPrice() == null
+                        || item.getCustomUnitPrice().signum() < 0
+                        || item.getCustomization() == null
+                        || item.getCustomization().isBlank()
+                        || item.getVariantKey() == null
+                        || item.getVariantKey().isBlank())
+                {
+                    throw new CheckoutException(
+                            "Invalid restaurant customization.");
+                }
+
+                lines.save(new OrderLineItem(
+                        order.getOrderId(),
+                        product,
+                        item.getQuantity(),
+                        item.getCustomUnitPrice(),
+                        item.getCustomization()));
+            }
+            else
+            {
+                lines.save(new OrderLineItem(
+                        order.getOrderId(),
+                        product,
+                        item.getQuantity()));
+            }
         }
 
         // Only remove the rows included in this order.

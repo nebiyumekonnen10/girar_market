@@ -129,7 +129,8 @@ public class PosOrderService {
                     productName,
                     line.getQuantity(),
                     line.getSalesPrice(),
-                    lineTotal
+                    lineTotal,
+                    line.getCustomization()
             ));
         }
 

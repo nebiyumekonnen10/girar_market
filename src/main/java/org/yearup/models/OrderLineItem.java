@@ -69,4 +69,21 @@ public class OrderLineItem
     {
         return discount;
     }
+
+    @Column(name = "customization", columnDefinition = "TEXT")
+    private String customization;
+
+    public OrderLineItem(int orderId, Product product,
+                         int quantity, BigDecimal unitPrice,
+                         String customization)
+    {
+        this(orderId, product, quantity);
+        this.salesPrice = unitPrice;
+        this.customization = customization;
+    }
+
+    public String getCustomization()
+    {
+        return customization;
+    }
 }

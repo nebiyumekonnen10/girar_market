@@ -11,6 +11,7 @@ import java.util.*;
 
 @RestController
 @RequestMapping("/restaurant")
+@CrossOrigin
 public class RestaurantController {
 
     private final PricingConfig pricing = PricingConfig.load();
