@@ -65,6 +65,17 @@ public class Order
         statusUpdatedBy = null;
     }
 
+    // Pickup orders do not need a customer delivery address.
+    public static Order forPickup(Profile profile)
+    {
+        Order order = new Order(profile);
+        order.address = "";
+        order.city = "";
+        order.state = "";
+        order.zip = "";
+        return order;
+    }
+
     @PrePersist
     private void initializeStatus()
     {

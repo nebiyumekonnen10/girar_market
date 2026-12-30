@@ -44,12 +44,7 @@ public class OrderService
         {
             throw new CheckoutException("Profile not found.");
         }
-        if (profile.getAddress() == null || profile.getAddress().length() > 100)
-        {
-            throw new CheckoutException("The order address must fit in 100 characters.");
-        }
-
-        Order order = orders.save(new Order(profile));
+        Order order = orders.save(Order.forPickup(profile));
         for (CartItem item : items)
         {
             Product product = products.getById(item.getProductId());
