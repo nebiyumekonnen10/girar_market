@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 
 @Entity(name = "CustomerOrder")
 @Table(name = "orders")
@@ -53,7 +54,7 @@ public class Order
     public Order(Profile profile)
     {
         userId = profile.getUserId();
-        date = LocalDateTime.now();
+        date = currentTimestamp();
         address = profile.getAddress();
         city = profile.getCity();
         state = profile.getState();
@@ -72,7 +73,7 @@ public class Order
         }
 
         if (statusUpdatedAt == null) {
-            statusUpdatedAt = LocalDateTime.now();
+            statusUpdatedAt = currentTimestamp();
         }
     }
 
@@ -145,7 +146,13 @@ public class Order
         }
 
         status = next;
-        statusUpdatedAt = LocalDateTime.now();
+        statusUpdatedAt = currentTimestamp();
         statusUpdatedBy = employeeId;
+    }
+
+    // Match the second-level precision of MySQL DATETIME.
+    private static LocalDateTime currentTimestamp() {
+        return LocalDateTime.now()
+                .truncatedTo(ChronoUnit.SECONDS);
     }
 }
