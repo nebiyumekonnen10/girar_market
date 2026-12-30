@@ -24,6 +24,7 @@ public class ProductService
                 : productRepository.findAll();
 
         return products.stream()
+                .filter(p -> !p.isRestaurant())
                 .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
                 .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)
                 .filter(p -> subCategory == null || subCategory.equalsIgnoreCase(p.getSubCategory()))
@@ -32,7 +33,17 @@ public class ProductService
 
     public List<Product> listByCategoryId(int categoryId)
     {
-        return productRepository.findByCategoryId(categoryId);
+        return productRepository.findByCategoryId(categoryId)
+                .stream()
+                .filter(p -> !p.isRestaurant())
+                .toList();
+    }
+
+    public Product getRestaurantProduct(String menuCode)
+    {
+        return productRepository.findByMenuCode(menuCode)
+                .filter(Product::isRestaurant)
+                .orElse(null);
     }
 
     public Product getById(int productId)

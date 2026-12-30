@@ -94,14 +94,15 @@ public class RestaurantCartController {
 
     private Product findProduct(String code) {
 
-        return products.search(null, null, null, null)
-                .stream()
-                .filter(Product::isRestaurant)
-                .filter(product -> code.equals(product.getMenuCode()))
-                .findFirst()
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Restaurant item is unavailable."));
+        Product product = products.getRestaurantProduct(code);
+
+        if (product == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Restaurant item is unavailable.");
+        }
+
+        return product;
     }
 
     private String variantKey(String description,

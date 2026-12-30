@@ -55,13 +55,7 @@ public class ShoppingCartService
             return null;
         }
 
-        Product selected = productService.getById(productId);
-        if (selected != null && selected.isRestaurant())
-        {
-            return null;
-        }
-
-        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+CartItem row = shoppingCartRepository.findByUserIdAndProductIdAndVariantKey(userId, productId, "");
         if (row == null)
         {
             row = new CartItem();
@@ -87,7 +81,7 @@ public class ShoppingCartService
             return null;
         }
 
-        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        CartItem row = shoppingCartRepository.findByUserIdAndProductIdAndVariantKey(userId, productId, "");
         if (row == null)
         {
             return null;
@@ -112,7 +106,7 @@ public class ShoppingCartService
             return null;
         }
 
-        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        CartItem row = shoppingCartRepository.findByUserIdAndProductIdAndVariantKey(userId, productId, "");
 
         if (row != null)
         {

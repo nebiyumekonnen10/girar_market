@@ -39,7 +39,7 @@ public class ProductsController
     {
         Product product = productService.getById(id);
 
-        if (product == null)
+        if (product == null || product.isRestaurant())
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 
         return product;
@@ -49,6 +49,14 @@ public class ProductsController
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Product> addProduct(@RequestBody Product product)
     {
+        if (!"GROCERY".equals(product.getProductType())
+                || product.getMenuCode() != null)
+        {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Restaurant products are managed through the restaurant menu.");
+        }
+
         Product saved = productService.create(product);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
@@ -57,7 +65,9 @@ public class ProductsController
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public Product updateProduct(@PathVariable int id, @RequestBody Product product)
     {
-        if (productService.getById(id) == null)
+        Product existing = productService.getById(id);
+
+        if (existing == null || existing.isRestaurant())
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 
         return productService.update(id, product);
@@ -67,7 +77,9 @@ public class ProductsController
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteProduct(@PathVariable int id)
     {
-        if (productService.getById(id) == null)
+        Product existing = productService.getById(id);
+
+        if (existing == null || existing.isRestaurant())
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 
         productService.delete(id);
