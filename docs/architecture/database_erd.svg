@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1320" viewBox="0 0 1600 1320">
+<defs>
+  <style>
+    text { font-family: Arial, sans-serif; }
+    .heading { font-size: 36px; font-weight: bold; fill: #174b32; }
+    .subtitle { font-size: 18px; fill: #64748b; }
+    .table { font-size: 19px; font-weight: bold; fill: white; }
+    .field { font-size: 16px; fill: #334155; }
+    .key { font-size: 16px; font-weight: bold; fill: #174b32; }
+    .note { font-size: 15px; fill: #64748b; }
+    .relation { fill: none; stroke: #64748b; stroke-width: 2; }
+    .cardinality { font-size: 15px; font-weight: bold; fill: #174b32; }
+  </style>
+</defs>
+
+<rect width="1600" height="1320" rx="20" fill="#f7f9f7"/>
+<text x="800" y="55" text-anchor="middle" class="heading">GIRAR MARKET</text>
+<text x="800" y="85" text-anchor="middle" class="subtitle">Database Entity Relationship Diagram</text>
+<text x="800" y="113" text-anchor="middle" class="note">MySQL | grocerystore | InnoDB | utf8mb4</text>
+
+<!-- Foreign key relationships -->
+
+<path d="M430 225 H610" class="relation"/>
+<text x="442" y="215" class="cardinality">1</text>
+<text x="565" y="215" class="cardinality">0..1</text>
+
+<path d="M235 304 V480" class="relation"/>
+<text x="245" y="326" class="cardinality">1</text>
+<text x="245" y="470" class="cardinality">0..*</text>
+
+<path d="M430 275 H510 V550 H610" class="relation"/>
+<text x="440" y="265" class="cardinality">1</text>
+<text x="565" y="540" class="cardinality">0..*</text>
+
+<path d="M1365 280 V480" class="relation"/>
+<text x="1375" y="302" class="cardinality">1</text>
+<text x="1375" y="470" class="cardinality">0..*</text>
+
+<path d="M1170 550 H1000" class="relation"/>
+<text x="1145" y="540" class="cardinality">1</text>
+<text x="1010" y="540" class="cardinality">0..*</text>
+
+<path d="M235 712 V850 H610" class="relation"/>
+<text x="245" y="735" class="cardinality">1</text>
+<text x="565" y="840" class="cardinality">0..*</text>
+
+<path d="M1365 736 V900 H1000" class="relation"/>
+<text x="1375" y="758" class="cardinality">1</text>
+<text x="1010" y="890" class="cardinality">0..*</text>
+<rect x='40' y='164' width='390' height='140' rx='7' fill='white' stroke='#8eaf98'/>
+<rect x='40' y='164' width='390' height='38' rx='7' fill='#174b32'/>
+<text x='235' y='191' text-anchor='middle' class='table'>users</text>
+<text x='54' y='222' class='key'>PK  user_id : int (AI)</text>
+<text x='54' y='245' class='field'>username : varchar(50)</text>
+<text x='54' y='268' class='field'>hashed_password : varchar(255)</text>
+<text x='54' y='291' class='field'>role : varchar(50)</text>
+<rect x='610' y='164' width='390' height='255' rx='7' fill='white' stroke='#8eaf98'/>
+<rect x='610' y='164' width='390' height='38' rx='7' fill='#174b32'/>
+<text x='805' y='191' text-anchor='middle' class='table'>profiles</text>
+<text x='624' y='222' class='key'>PK/FK  user_id : int</text>
+<text x='624' y='245' class='field'>first_name : varchar(50)</text>
+<text x='624' y='268' class='field'>last_name : varchar(50)</text>
+<text x='624' y='291' class='field'>phone : varchar(20)</text>
+<text x='624' y='314' class='field'>email : varchar(200)</text>
+<text x='624' y='337' class='field'>address : varchar(200)</text>
+<text x='624' y='360' class='field'>city : varchar(50)</text>
+<text x='624' y='383' class='field'>state : varchar(50)</text>
+<text x='624' y='406' class='field'>zip : varchar(20)</text>
+<rect x='1170' y='163' width='390' height='117' rx='7' fill='white' stroke='#8eaf98'/>
+<rect x='1170' y='163' width='390' height='38' rx='7' fill='#174b32'/>
+<text x='1365' y='190' text-anchor='middle' class='table'>categories</text>
+<text x='1184' y='221' class='key'>PK  category_id : int (AI)</text>
+<text x='1184' y='244' class='field'>name : varchar(100)</text>
+<text x='1184' y='267' class='field'>description : text (NULL)</text>
+<rect x='40' y='480' width='390' height='232' rx='7' fill='white' stroke='#8eaf98'/>
+<rect x='40' y='480' width='390' height='38' rx='7' fill='#174b32'/>
+<text x='235' y='507' text-anchor='middle' class='table'>orders</text>
+<text x='54' y='538' class='key'>PK  order_id : int (AI)</text>
+<text x='54' y='561' class='key'>FK  user_id : int</text>
+<text x='54' y='584' class='field'>date : datetime</text>
+<text x='54' y='607' class='field'>address : varchar(100)</text>
+<text x='54' y='630' class='field'>city : varchar(50)</text>
+<text x='54' y='653' class='field'>state : varchar(50)</text>
+<text x='54' y='676' class='field'>zip : varchar(20)</text>
+<text x='54' y='699' class='field'>shipping_amount : decimal(10,2)</text>
+<rect x='610' y='480' width='390' height='140' rx='7' fill='white' stroke='#8eaf98'/>
+<rect x='610' y='480' width='390' height='38' rx='7' fill='#174b32'/>
+<text x='805' y='507' text-anchor='middle' class='table'>shopping_cart</text>
+<text x='624' y='538' class='key'>PK  cart_item_id : int (AI)</text>
+<text x='624' y='561' class='key'>FK  user_id : int</text>
+<text x='624' y='584' class='key'>FK  product_id : int</text>
+<text x='624' y='607' class='field'>quantity : int</text>
+<rect x='1170' y='480' width='390' height='255' rx='7' fill='white' stroke='#8eaf98'/>
+<rect x='1170' y='480' width='390' height='38' rx='7' fill='#174b32'/>
+<text x='1365' y='507' text-anchor='middle' class='table'>products</text>
+<text x='1184' y='538' class='key'>PK  product_id : int (AI)</text>
+<text x='1184' y='561' class='field'>name : varchar(100)</text>
+<text x='1184' y='584' class='field'>price : decimal(10,2)</text>
+<text x='1184' y='607' class='key'>FK  category_id : int</text>
+<text x='1184' y='630' class='field'>description : text (NULL)</text>
+<text x='1184' y='653' class='field'>subcategory : varchar(20) (NULL)</text>
+<text x='1184' y='676' class='field'>image_url : varchar(200) (NULL)</text>
+<text x='1184' y='699' class='field'>stock : int</text>
+<text x='1184' y='722' class='field'>featured : tinyint(1)</text>
+<rect x='610' y='800' width='390' height='186' rx='7' fill='white' stroke='#8eaf98'/>
+<rect x='610' y='800' width='390' height='38' rx='7' fill='#174b32'/>
+<text x='805' y='827' text-anchor='middle' class='table'>order_line_items</text>
+<text x='624' y='858' class='key'>PK  order_line_item_id : int (AI)</text>
+<text x='624' y='881' class='key'>FK  order_id : int</text>
+<text x='624' y='904' class='key'>FK  product_id : int</text>
+<text x='624' y='927' class='field'>sales_price : decimal(10,2)</text>
+<text x='624' y='950' class='field'>quantity : int</text>
+<text x='624' y='973' class='field'>discount : decimal(10,2)</text>
+<rect x="40" y="1050" width="1520" height="210" rx="10" fill="#e4efe6" stroke="#a8bfb0"/>
+
+<text x="65" y="1082" class="key">Database Constraints and Legend</text>
+
+<text x="65" y="1112" class="field">PK = Primary Key | FK = Foreign Key | AI = Auto Increment</text>
+<text x="65" y="1138" class="field">NULL = Nullable column. All other columns are NOT NULL.</text>
+<text x="65" y="1164" class="field">1 = Exactly one | 0..1 = Zero or one | 0..* = Zero or many</text>
+<text x="65" y="1190" class="field">UNIQUE uq_cart_user_product (user_id, product_id)</text>
+<text x="65" y="1216" class="field">Defaults: cart quantity = 1; stock and featured = 0; shipping_amount and discount = 0.00.</text>
+<text x="65" y="1242" class="field">Verified live schema: 7 tables, 43 columns, 7 primary keys and 7 foreign keys.</text>
+
+<text x="800" y="1295" text-anchor="middle" class="note">Nebiyu Mekonnen | Java Development Academy | Capstone 3</text>
+</svg>

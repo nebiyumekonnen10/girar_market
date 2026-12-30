@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1620" viewBox="0 0 1800 1620">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+    <path d="M0 0 L9 3 L0 6 Z" fill="#475569"/>
+  </marker>
+  <style>
+    text { font-family: Arial, sans-serif; }
+    .heading { font-size: 36px; font-weight: bold; fill: #174b32; }
+    .subtitle { font-size: 18px; fill: #64748b; }
+    .participant { font-size: 16px; font-weight: bold; fill: #174b32; }
+    .message { font-size: 15px; fill: #334155; }
+    .note { font-size: 15px; fill: #64748b; }
+    .life { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 7 6; }
+    .call { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+    .return { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 7 5; fill: none; marker-end: url(#arrow); }
+  </style>
+</defs>
+
+<rect width="1800" height="1620" rx="20" fill="#f7f9f7"/>
+<text x="900" y="55" text-anchor="middle" class="heading">GIRAR MARKET</text>
+<text x="900" y="85" text-anchor="middle" class="subtitle">Checkout Sequence Diagram</text>
+<rect x='10' y='115' width='220' height='55' rx='8' fill='#e4efe6' stroke='#558a68'/>
+<text x='120' y='148' text-anchor='middle' class='participant'>Customer</text>
+<path d='M120 170 V1430' class='life'/>
+<rect x='270' y='115' width='220' height='55' rx='8' fill='#e4efe6' stroke='#558a68'/>
+<text x='380' y='148' text-anchor='middle' class='participant'>Storefront</text>
+<path d='M380 170 V1430' class='life'/>
+<rect x='530' y='115' width='220' height='55' rx='8' fill='#e4efe6' stroke='#558a68'/>
+<text x='640' y='148' text-anchor='middle' class='participant'>Spring Security</text>
+<path d='M640 170 V1430' class='life'/>
+<rect x='790' y='115' width='220' height='55' rx='8' fill='#e4efe6' stroke='#558a68'/>
+<text x='900' y='148' text-anchor='middle' class='participant'>OrderController</text>
+<path d='M900 170 V1430' class='life'/>
+<rect x='1050' y='115' width='220' height='55' rx='8' fill='#e4efe6' stroke='#558a68'/>
+<text x='1160' y='148' text-anchor='middle' class='participant'>UserService</text>
+<path d='M1160 170 V1430' class='life'/>
+<rect x='1310' y='115' width='220' height='55' rx='8' fill='#e4efe6' stroke='#558a68'/>
+<text x='1420' y='148' text-anchor='middle' class='participant'>OrderService</text>
+<path d='M1420 170 V1430' class='life'/>
+<rect x='1570' y='115' width='220' height='55' rx='8' fill='#e4efe6' stroke='#558a68'/>
+<text x='1680' y='148' text-anchor='middle' class='participant'>Persistence Layer</text>
+<path d='M1680 170 V1430' class='life'/>
+<path d='M120 220 H380' class='call'/>
+<text x='250' y='210' text-anchor='middle' class='message'>Place order</text>
+<path d='M380 275 H640' class='call'/>
+<text x='510' y='265' text-anchor='middle' class='message'>POST /orders + JWT</text>
+<path d='M640 330 H900' class='call'/>
+<text x='770' y='320' text-anchor='middle' class='message'>Authenticated request</text>
+<path d='M900 385 H1160' class='call'/>
+<text x='1030' y='375' text-anchor='middle' class='message'>getByUserName()</text>
+<path d='M1160 440 H900' class='return'/>
+<text x='1030' y='430' text-anchor='middle' class='message'>User</text>
+<path d='M900 495 H1420' class='call'/>
+<text x='1160' y='485' text-anchor='middle' class='message'>checkout(userId)</text>
+<rect x="1285" y="520" width="490" height="710" rx="8" fill="none" stroke="#558a68" stroke-width="2" stroke-dasharray="8 5"/>
+<rect x="1300" y="525" width="240" height="27" rx="4" fill="#e4efe6"/>
+<text x="1310" y="544" class="participant">@Transactional</text>
+<path d='M1420 590 H1680' class='call'/>
+<text x='1550' y='580' text-anchor='middle' class='message'>Retrieve and lock cart rows</text>
+<path d='M1680 635 H1420' class='return'/>
+<text x='1550' y='625' text-anchor='middle' class='message'>Cart items</text>
+<rect x="1300" y="644" width="460" height="23" rx="5" fill="#fff3dc" stroke="#c9a05b"/>
+<text x="1530" y="660" text-anchor="middle" class="message">Reject empty cart before profile lookup</text>
+<path d='M1420 690 H1680'  class='call'/>
+<text x='1550' y='680' text-anchor='middle' class='message'>Retrieve profile</text>
+<path d='M1680 725 H1420' class='return'/>
+<text x='1550' y='715' text-anchor='middle' class='message'>Profile</text>
+<rect x="1300" y="750" width="460" height="55" rx="6" fill="#fff3dc" stroke="#c9a05b"/>
+<text x="1530" y="773" text-anchor="middle" class="message">Validate existing profile</text>
+<text x="1530" y="793" text-anchor="middle" class="message">Validate address length and null value</text>
+<path d='M1420 850 H1680' class='call'/>
+<text x='1550' y='840' text-anchor='middle' class='message'>Save Order</text>
+<path d='M1680 895 H1420' class='return'/>
+<text x='1550' y='885' text-anchor='middle' class='message'>Saved Order</text>
+<rect x="1300" y="915" width="460" height="195" rx="5" fill="none" stroke="#8da3b8"/>
+<rect x="1300" y="915" width="155" height="25" fill="#edf2f7"/>
+<text x="1310" y="933" class="participant">Loop: cart items</text>
+<path d='M1420 970 H1680' class='call'/>
+<text x='1550' y='960' text-anchor='middle' class='message'>Retrieve Product</text>
+<path d='M1680 1010 H1420' class='return'/>
+<text x='1550' y='1000' text-anchor='middle' class='message'>Product</text>
+<text x="1530" y="1040" text-anchor="middle" class="note">Validate product and quantity</text>
+<path d='M1420 1085 H1680' class='call'/>
+<text x='1550' y='1075' text-anchor='middle' class='message'>Save OrderLineItem</text>
+<path d='M1420 1155 H1680' class='call'/>
+<text x='1550' y='1145' text-anchor='middle' class='message'>deleteAll(items)</text>
+<text x="1530" y="1205" text-anchor="middle" class="participant">Commit transaction</text>
+<path d='M1420 1270 H900' class='return'/>
+<text x='1160' y='1260' text-anchor='middle' class='message'>Created Order</text>
+<path d='M900 1330 H380' class='return'/>
+<text x='640' y='1320' text-anchor='middle' class='message'>HTTP 201 Created</text>
+<path d='M380 1390 H120' class='return'/>
+<text x='250' y='1380' text-anchor='middle' class='message'>Order confirmation</text>
+<rect x="40" y="1450" width="1720" height="115" rx="8" fill="#fff3dc" stroke="#c9a05b"/>
+<text x="60" y="1478" class="participant">Alternative Outcomes</text>
+<text x="60" y="1504" class="message">401 Unauthorized: missing principal or user record in OrderController.</text>
+<text x="60" y="1527" class="message">400 Bad Request: empty cart, missing profile, invalid address, missing product or invalid quantity.</text>
+<text x="60" y="1550" class="message">CheckoutException triggers transaction rollback, preventing partially saved orders.</text>
+
+<text x="900" y="1600" text-anchor="middle" class="note">Nebiyu Mekonnen | Java Development Academy | Capstone 3</text>
+</svg>

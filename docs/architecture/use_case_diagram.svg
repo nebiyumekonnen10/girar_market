@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1120" viewBox="0 0 1500 1120">
+<defs>
+  <style>
+    text { font-family: Arial, sans-serif; }
+    .heading { font-size: 36px; font-weight: bold; fill: #174b32; }
+    .subtitle { font-size: 18px; fill: #64748b; }
+    .section { font-size: 20px; font-weight: bold; fill: #174b32; }
+    .case { font-size: 17px; fill: #174b32; }
+    .actor { font-size: 20px; font-weight: bold; fill: #334155; }
+    .note { font-size: 15px; fill: #64748b; }
+    .association { stroke: #94a3b8; stroke-width: 1.6; fill: none; }
+  </style>
+</defs>
+
+<rect width="1500" height="1120" rx="20" fill="#f7f9f7"/>
+
+<text x="750" y="55" text-anchor="middle" class="heading">GIRAR MARKET</text>
+<text x="750" y="85" text-anchor="middle" class="subtitle">Use Case Diagram</text>
+
+<rect x="280" y="120" width="940" height="900" rx="14" fill="#ffffff" stroke="#558a68" stroke-width="2"/>
+
+<text x="750" y="153" text-anchor="middle" class="section">Girar Market System</text>
+
+<rect x="310" y="180" width="880" height="215" rx="10" fill="#eef5ef" stroke="#c4d8c9"/>
+<text x="750" y="208" text-anchor="middle" class="section">Public Shopping</text>
+
+<rect x="310" y="415" width="880" height="335" rx="10" fill="#edf2f7" stroke="#b7c7d5"/>
+<text x="750" y="443" text-anchor="middle" class="section">Customer Operations</text>
+
+<rect x="310" y="770" width="880" height="220" rx="10" fill="#fff5e4" stroke="#d8bf8f"/>
+<text x="750" y="798" text-anchor="middle" class="section">Administration</text>
+<path d="M150 285 H250 V218 H465 V228" class="association"/>
+<path d="M150 285 H250 V218 H750 V228" class="association"/>
+<path d="M150 285 H250 V218 H1035 V228" class="association"/>
+<path d="M150 285 H258 V303 H465 V313" class="association"/>
+<path d="M150 285 H258 V303 H750 V313" class="association"/>
+<path d="M150 285 H258 V303 H1035 V313" class="association"/>
+<path d="M150 585 H250 V458 H465 V468" class="association"/>
+<path d="M150 585 H250 V458 H750 V468" class="association"/>
+<path d="M150 585 H250 V458 H1035 V468" class="association"/>
+<path d="M150 585 H258 V548 H465 V558" class="association"/>
+<path d="M150 585 H258 V548 H750 V558" class="association"/>
+<path d="M150 585 H258 V548 H1035 V558" class="association"/>
+<path d="M150 585 H266 V638 H465 V648" class="association"/>
+<path d="M150 585 H266 V638 H750 V648" class="association"/>
+<path d="M150 585 H266 V638 H1035 V648" class="association"/>
+<path d="M1350 885 H1240 V813 H465 V823" class="association"/>
+<path d="M1350 885 H1240 V813 H750 V823" class="association"/>
+<path d="M1350 885 H1240 V813 H1035 V823" class="association"/>
+<path d="M1350 885 H1248 V898 H465 V908" class="association"/>
+<path d="M1350 885 H1248 V898 H750 V908" class="association"/>
+<path d="M1350 885 H1248 V898 H1035 V908" class="association"/>
+<path d="M90 585 H65 V220 H465 V228 M65 220 H750 V228 M65 220 H1035 V228 M65 220 V303 H465 V313" class="association"/>
+<circle cx='120' cy='247' r='19' fill='white' stroke='#334155' stroke-width='3'/>
+<path d='M120 267 V312 M90 285 H150 M120 312 L95 347 M120 312 L145 347' stroke='#334155' stroke-width='3' fill='none' stroke-linecap='round'/>
+<text x='120' y='377' text-anchor='middle' class='actor'>Visitor</text>
+<circle cx='120' cy='547' r='19' fill='white' stroke='#334155' stroke-width='3'/>
+<path d='M120 567 V612 M90 585 H150 M120 612 L95 647 M120 612 L145 647' stroke='#334155' stroke-width='3' fill='none' stroke-linecap='round'/>
+<text x='120' y='677' text-anchor='middle' class='actor'>Customer</text>
+<circle cx='1380' cy='847' r='19' fill='white' stroke='#334155' stroke-width='3'/>
+<path d='M1380 867 V912 M1350 885 H1410 M1380 912 L1355 947 M1380 912 L1405 947' stroke='#334155' stroke-width='3' fill='none' stroke-linecap='round'/>
+<text x='1380' y='977' text-anchor='middle' class='actor'>Administrator</text>
+<ellipse cx='465' cy='255' rx='125' ry='27' fill='white' stroke='#558a68' stroke-width='1.5'/>
+<text x='465' y='261' text-anchor='middle' class='case'>Browse Products</text>
+<ellipse cx='750' cy='255' rx='125' ry='27' fill='white' stroke='#558a68' stroke-width='1.5'/>
+<text x='750' y='261' text-anchor='middle' class='case'>Search Products</text>
+<ellipse cx='1035' cy='255' rx='125' ry='27' fill='white' stroke='#558a68' stroke-width='1.5'/>
+<text x='1035' y='261' text-anchor='middle' class='case'>Filter Products</text>
+<ellipse cx='465' cy='340' rx='125' ry='27' fill='white' stroke='#558a68' stroke-width='1.5'/>
+<text x='465' y='346' text-anchor='middle' class='case'>Browse Categories</text>
+<ellipse cx='750' cy='340' rx='125' ry='27' fill='white' stroke='#558a68' stroke-width='1.5'/>
+<text x='750' y='346' text-anchor='middle' class='case'>Register Account</text>
+<ellipse cx='1035' cy='340' rx='125' ry='27' fill='white' stroke='#558a68' stroke-width='1.5'/>
+<text x='1035' y='346' text-anchor='middle' class='case'>Log In</text>
+<ellipse cx='465' cy='495' rx='125' ry='27' fill='white' stroke='#8da3b8' stroke-width='1.5'/>
+<text x='465' y='501' text-anchor='middle' class='case'>View Shopping Cart</text>
+<ellipse cx='750' cy='495' rx='125' ry='27' fill='white' stroke='#8da3b8' stroke-width='1.5'/>
+<text x='750' y='501' text-anchor='middle' class='case'>Add Product</text>
+<ellipse cx='1035' cy='495' rx='125' ry='27' fill='white' stroke='#8da3b8' stroke-width='1.5'/>
+<text x='1035' y='501' text-anchor='middle' class='case'>Update Quantity</text>
+<ellipse cx='465' cy='585' rx='125' ry='27' fill='white' stroke='#8da3b8' stroke-width='1.5'/>
+<text x='465' y='591' text-anchor='middle' class='case'>Remove Product</text>
+<ellipse cx='750' cy='585' rx='125' ry='27' fill='white' stroke='#8da3b8' stroke-width='1.5'/>
+<text x='750' y='591' text-anchor='middle' class='case'>Clear Cart</text>
+<ellipse cx='1035' cy='585' rx='125' ry='27' fill='white' stroke='#8da3b8' stroke-width='1.5'/>
+<text x='1035' y='591' text-anchor='middle' class='case'>Save for Later</text>
+<ellipse cx='465' cy='675' rx='125' ry='27' fill='white' stroke='#8da3b8' stroke-width='1.5'/>
+<text x='465' y='681' text-anchor='middle' class='case'>View Profile</text>
+<ellipse cx='750' cy='675' rx='125' ry='27' fill='white' stroke='#8da3b8' stroke-width='1.5'/>
+<text x='750' y='681' text-anchor='middle' class='case'>Update Profile</text>
+<ellipse cx='1035' cy='675' rx='125' ry='27' fill='white' stroke='#8da3b8' stroke-width='1.5'/>
+<text x='1035' y='681' text-anchor='middle' class='case'>Place Order</text>
+<ellipse cx='465' cy='850' rx='125' ry='27' fill='white' stroke='#c9a05b' stroke-width='1.5'/>
+<text x='465' y='856' text-anchor='middle' class='case'>Create Category</text>
+<ellipse cx='750' cy='850' rx='125' ry='27' fill='white' stroke='#c9a05b' stroke-width='1.5'/>
+<text x='750' y='856' text-anchor='middle' class='case'>Update Category</text>
+<ellipse cx='1035' cy='850' rx='125' ry='27' fill='white' stroke='#c9a05b' stroke-width='1.5'/>
+<text x='1035' y='856' text-anchor='middle' class='case'>Delete Category</text>
+<ellipse cx='465' cy='935' rx='125' ry='27' fill='white' stroke='#c9a05b' stroke-width='1.5'/>
+<text x='465' y='941' text-anchor='middle' class='case'>Create Product</text>
+<ellipse cx='750' cy='935' rx='125' ry='27' fill='white' stroke='#c9a05b' stroke-width='1.5'/>
+<text x='750' y='941' text-anchor='middle' class='case'>Update Product</text>
+<ellipse cx='1035' cy='935' rx='125' ry='27' fill='white' stroke='#c9a05b' stroke-width='1.5'/>
+<text x='1035' y='941' text-anchor='middle' class='case'>Delete Product</text>
+<text x="750" y="1047" text-anchor="middle" class="note">Customers can also access public shopping features.</text>
+<text x="750" y="1070" text-anchor="middle" class="note">Administrative operations require administrator authorization. Saved products use browser storage.</text>
+<text x="750" y="1100" text-anchor="middle" class="note">Nebiyu Mekonnen | Java Development Academy | Capstone 3</text>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1080" viewBox="0 0 1200 1080">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto-start-reverse">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; }
+      .heading { font-size: 34px; font-weight: bold; fill: #174b32; }
+      .subtitle { font-size: 17px; fill: #64748b; }
+      .title { font-size: 20px; font-weight: bold; fill: #174b32; }
+      .body { font-size: 16px; fill: #475569; }
+      .small { font-size: 14px; fill: #64748b; }
+      .arrow { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1080" rx="20" fill="#f7f9f7"/>
+
+  <text x="600" y="55" text-anchor="middle" class="heading">GIRAR MARKET</text>
+  <text x="600" y="85" text-anchor="middle" class="subtitle">System Architecture</text>
+
+  <!-- Application users -->
+
+  <rect x="200" y="115" width="340" height="80" rx="10" fill="#ffffff" stroke="#a8bfb0"/>
+  <text x="370" y="148" text-anchor="middle" class="title">Customer</text>
+  <text x="370" y="174" text-anchor="middle" class="body">Desktop or mobile browser</text>
+
+  <rect x="680" y="115" width="340" height="80" rx="10" fill="#ffffff" stroke="#a8bfb0"/>
+  <text x="850" y="148" text-anchor="middle" class="title">Administrator</text>
+  <text x="850" y="174" text-anchor="middle" class="body">Insomnia or API client</text>
+
+  <path d="M370 195 V230" class="arrow"/>
+  <path d="M1020 155 H1140 V520 H1080" class="arrow"/>
+
+  <!-- Presentation layer -->
+
+  <rect x="120" y="230" width="960" height="170" rx="12" fill="#e4efe6" stroke="#558a68"/>
+  <text x="600" y="260" text-anchor="middle" class="title">Presentation Layer</text>
+
+  <rect x="150" y="280" width="280" height="65" rx="8" fill="#ffffff" stroke="#a8bfb0"/>
+  <text x="290" y="307" text-anchor="middle" class="title">HTML</text>
+  <text x="290" y="330" text-anchor="middle" class="small">index.html</text>
+
+  <rect x="460" y="280" width="280" height="65" rx="8" fill="#ffffff" stroke="#a8bfb0"/>
+  <text x="600" y="307" text-anchor="middle" class="title">CSS</text>
+  <text x="600" y="330" text-anchor="middle" class="small">market.css</text>
+
+  <rect x="770" y="280" width="280" height="65" rx="8" fill="#ffffff" stroke="#a8bfb0"/>
+  <text x="910" y="307" text-anchor="middle" class="title">JavaScript</text>
+  <text x="910" y="330" text-anchor="middle" class="small">market.js / catalog.js</text>
+
+  <text x="600" y="377" text-anchor="middle" class="body">Catalog | Shopping Cart | Profile | Checkout | Browser Local Storage</text>
+
+  <path d="M600 400 V465" class="arrow"/>
+  <text x="620" y="437" class="small">HTTP / REST / JSON / JWT</text>
+
+  <!-- Backend application -->
+
+  <rect x="120" y="465" width="960" height="420" rx="12" fill="#edf2f7" stroke="#8da3b8"/>
+  <text x="600" y="494" text-anchor="middle" class="title">Spring Boot API | Java 17 | Port 8080</text>
+
+  <!-- Security -->
+
+  <rect x="150" y="510" width="900" height="65" rx="8" fill="#ffffff" stroke="#a7b9c9"/>
+  <text x="600" y="536" text-anchor="middle" class="title">Security Layer</text>
+  <text x="600" y="559" text-anchor="middle" class="body">Spring Security | JWT Authentication | Role Based Authorization</text>
+
+  <path d="M600 575 V595" class="arrow"/>
+
+  <!-- Controllers -->
+
+  <rect x="150" y="595" width="900" height="75" rx="8" fill="#ffffff" stroke="#a7b9c9"/>
+  <text x="600" y="619" text-anchor="middle" class="title">Controller Layer</text>
+  <text x="600" y="641" text-anchor="middle" class="body">Authentication | Categories | Products</text>
+  <text x="600" y="659" text-anchor="middle" class="body">Shopping Cart | Profile | Orders</text>
+
+  <path d="M600 670 V690" class="arrow"/>
+
+  <!-- Services -->
+
+  <rect x="150" y="690" width="900" height="75" rx="8" fill="#ffffff" stroke="#a7b9c9"/>
+  <text x="600" y="714" text-anchor="middle" class="title">Service Layer</text>
+  <text x="600" y="736" text-anchor="middle" class="body">User | Category | Product | Shopping Cart | Profile | Order</text>
+  <text x="600" y="754" text-anchor="middle" class="small">Business Logic | Validation | Transactions</text>
+
+  <path d="M600 765 V785" class="arrow"/>
+
+  <!-- Repositories -->
+
+  <rect x="150" y="785" width="900" height="75" rx="8" fill="#ffffff" stroke="#a7b9c9"/>
+  <text x="600" y="809" text-anchor="middle" class="title">Repository Layer</text>
+  <text x="600" y="831" text-anchor="middle" class="body">Spring Data JPA | 7 Repositories</text>
+  <text x="600" y="849" text-anchor="middle" class="small">Entity Persistence and Database Queries</text>
+
+  <path d="M600 885 V930" class="arrow"/>
+  <text x="620" y="910" class="small">JPA / JDBC</text>
+
+  <!-- Database -->
+
+  <rect x="270" y="930" width="660" height="90" rx="12" fill="#fff3dc" stroke="#c9a05b"/>
+  <text x="600" y="958" text-anchor="middle" class="title">MySQL Database</text>
+  <text x="600" y="981" text-anchor="middle" class="body">grocerystore | Port 3306</text>
+  <text x="600" y="1003" text-anchor="middle" class="body">87 Products | 9 Categories | Customers | Carts | Orders</text>
+
+  <text x="600" y="1053" text-anchor="middle" class="small">Nebiyu Mekonnen | Java Development Academy | Capstone 3</text>
+</svg>

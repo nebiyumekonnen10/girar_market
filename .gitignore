@@ -29,3 +29,13 @@ build/
 
 ### VS Code ###
 .vscode/
+.env
+.env.*
+application-local.properties
+application-prod.properties
+*.pem
+*.p12
+*.jks
+*.log
+*.bak
+*.zip
