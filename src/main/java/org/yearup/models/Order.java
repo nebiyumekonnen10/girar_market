@@ -32,8 +32,19 @@ public class Order
     @Column(name = "zip", nullable = false, length = 20)
     private String zip;
 
-    @Column(name = "shipping_amount", nullable = false, precision = 10, scale = 2)
+    @Column(name = "shipping_amount", nullable = false,
+            precision = 10, scale = 2)
     private BigDecimal shippingAmount = BigDecimal.ZERO;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 20)
+    private OrderStatus status = OrderStatus.NEW;
+
+    @Column(name = "status_updated_at", nullable = false)
+    private LocalDateTime statusUpdatedAt;
+
+    @Column(name = "status_updated_by")
+    private Integer statusUpdatedBy;
 
     protected Order()
     {
@@ -47,6 +58,22 @@ public class Order
         city = profile.getCity();
         state = profile.getState();
         zip = profile.getZip();
+
+        status = OrderStatus.NEW;
+        statusUpdatedAt = date;
+        statusUpdatedBy = null;
+    }
+
+    @PrePersist
+    private void initializeStatus()
+    {
+        if (status == null) {
+            status = OrderStatus.NEW;
+        }
+
+        if (statusUpdatedAt == null) {
+            statusUpdatedAt = LocalDateTime.now();
+        }
     }
 
     public int getOrderId()
@@ -87,5 +114,38 @@ public class Order
     public BigDecimal getShippingAmount()
     {
         return shippingAmount;
+    }
+
+    public OrderStatus getStatus()
+    {
+        return status;
+    }
+
+    public LocalDateTime getStatusUpdatedAt()
+    {
+        return statusUpdatedAt;
+    }
+
+    public Integer getStatusUpdatedBy()
+    {
+        return statusUpdatedBy;
+    }
+
+    public void updateStatus(OrderStatus next, int employeeId)
+    {
+        if (employeeId <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid employee ID.");
+        }
+
+        if (!status.canTransitionTo(next)) {
+            throw new IllegalStateException(
+                    "Invalid order status transition: "
+                            + status + " to " + next);
+        }
+
+        status = next;
+        statusUpdatedAt = LocalDateTime.now();
+        statusUpdatedBy = employeeId;
     }
 }

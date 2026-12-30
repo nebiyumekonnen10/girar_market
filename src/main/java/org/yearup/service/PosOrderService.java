@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.yearup.models.Order;
 import org.yearup.models.OrderLineItem;
+import org.yearup.models.OrderStatus;
 import org.yearup.models.Product;
 import org.yearup.models.Profile;
 import org.yearup.models.dto.PosOrderDto;
@@ -55,6 +56,33 @@ public class PosOrderService {
                 .map(this::toDto);
     }
 
+    @Transactional
+    public Optional<PosOrderDto> updateStatus(
+            int orderId,
+            OrderStatus next,
+            int employeeId) {
+
+        Optional<Order> result =
+                orders.findByIdForUpdate(orderId);
+
+        if (result.isEmpty()) {
+            return Optional.empty();
+        }
+
+        Order order = result.get();
+
+        if (!order.getStatus().canTransitionTo(next)) {
+            throw new StatusConflictException(
+                    "Cannot change order status from "
+                            + order.getStatus()
+                            + " to " + next);
+        }
+
+        order.updateStatus(next, employeeId);
+
+        return Optional.of(toDto(order));
+    }
+
     private PosOrderDto toDto(Order order) {
 
         Profile profile = profiles.getByUserId(
@@ -89,7 +117,7 @@ public class PosOrderService {
                     ? "Product #" + line.getProductId()
                     : product.getName();
 
-            // Use the price saved when the order was placed.
+            // Preserve the price recorded at checkout.
             BigDecimal lineTotal = line.getSalesPrice()
                     .multiply(BigDecimal.valueOf(
                             line.getQuantity()));
@@ -120,11 +148,22 @@ public class PosOrderService {
                 subtotal,
                 order.getShippingAmount(),
                 total,
-                List.copyOf(items)
+                List.copyOf(items),
+                order.getStatus(),
+                order.getStatusUpdatedAt(),
+                order.getStatusUpdatedBy()
         );
     }
 
     private String safeText(String value) {
         return value == null ? "" : value;
+    }
+
+    public static class StatusConflictException
+            extends RuntimeException {
+
+        public StatusConflictException(String message) {
+            super(message);
+        }
     }
 }
