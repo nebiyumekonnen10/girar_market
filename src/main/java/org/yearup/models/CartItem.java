@@ -1,6 +1,7 @@
 package org.yearup.models;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "shopping_cart")
@@ -58,5 +59,39 @@ public class CartItem
     public void setQuantity(int quantity)
     {
         this.quantity = quantity;
+    }
+
+    @org.hibernate.annotations.ColumnDefault("''")
+    @Column(name = "variant_key", nullable = false, length = 64)
+    private String variantKey = "";
+
+    @Column(name = "customization", columnDefinition = "TEXT")
+    private String customization;
+
+    @Column(name = "custom_unit_price", precision = 10, scale = 2)
+    private BigDecimal customUnitPrice;
+
+    public String getVariantKey() {
+        return variantKey;
+    }
+
+    public void setVariantKey(String variantKey) {
+        this.variantKey = variantKey;
+    }
+
+    public String getCustomization() {
+        return customization;
+    }
+
+    public void setCustomization(String customization) {
+        this.customization = customization;
+    }
+
+    public BigDecimal getCustomUnitPrice() {
+        return customUnitPrice;
+    }
+
+    public void setCustomUnitPrice(BigDecimal customUnitPrice) {
+        this.customUnitPrice = customUnitPrice;
     }
 }

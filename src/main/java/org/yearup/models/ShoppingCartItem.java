@@ -49,10 +49,47 @@ public class ShoppingCartItem
 
     public BigDecimal getLineTotal()
     {
-        BigDecimal basePrice = product.getPrice();
+        BigDecimal basePrice = getUnitPrice();
         BigDecimal subTotal = basePrice.multiply(BigDecimal.valueOf(this.quantity));
         BigDecimal discountAmount = subTotal.multiply(discountPercent);
 
         return subTotal.subtract(discountAmount).setScale(2, RoundingMode.HALF_UP);
+    }
+
+    private int cartItemId;
+    private String customization;
+    private BigDecimal customUnitPrice;
+
+    public int getCartItemId() {
+        return cartItemId;
+    }
+
+    public void setCartItemId(int cartItemId) {
+        this.cartItemId = cartItemId;
+    }
+
+    public String getCustomization() {
+        return customization;
+    }
+
+    public void setCustomization(String customization) {
+        this.customization = customization;
+    }
+
+    public void setCustomUnitPrice(BigDecimal customUnitPrice) {
+        this.customUnitPrice = customUnitPrice;
+    }
+
+    public BigDecimal getUnitPrice() {
+        return customUnitPrice != null
+                ? customUnitPrice
+                : product.getPrice();
+    }
+
+    @JsonIgnore
+    public int getCartKey() {
+        return product.isRestaurant()
+                ? -cartItemId
+                : product.getProductId();
     }
 }
