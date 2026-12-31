@@ -30,7 +30,7 @@ class ShoppingCartServiceTest
         row.setUserId(4);
         row.setProductId(15);
         row.setQuantity(2);
-        when(rows.findByUserIdAndProductId(4, 15)).thenReturn(row);
+        when(rows.findByUserIdAndProductIdAndVariantKey(4, 15, "")).thenReturn(row);
         when(rows.findByUserId(4)).thenReturn(List.of(row));
         return row;
     }
@@ -160,7 +160,7 @@ class ShoppingCartServiceTest
 
         ShoppingCart otherCart = service.removeProduct(7, 15);
 
-        verify(rows).findByUserIdAndProductId(7, 15);
+        verify(rows).findByUserIdAndProductIdAndVariantKey(7, 15, "");
         verify(rows, never()).delete(any(CartItem.class));
         verify(rows, never()).deleteByUserId(anyInt());
 

@@ -143,4 +143,32 @@ public class Product
     {
         this.imageUrl = imageUrl;
     }
+
+    @org.hibernate.annotations.ColumnDefault("'GROCERY'")
+    @Column(name = "product_type", nullable = false, length = 20)
+    private String productType = "GROCERY";
+
+    @Column(name = "menu_code", length = 50)
+    private String menuCode;
+
+    public String getProductType() {
+        return productType;
+    }
+
+    public void setProductType(String productType) {
+        this.productType = productType;
+    }
+
+    public String getMenuCode() {
+        return menuCode;
+    }
+
+    public void setMenuCode(String menuCode) {
+        this.menuCode = menuCode;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    public boolean isRestaurant() {
+        return "RESTAURANT".equals(productType);
+    }
 }

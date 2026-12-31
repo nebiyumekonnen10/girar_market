@@ -4,7 +4,7 @@ Girar Market is an online grocery store inspired by Ethiopian food and culture. 
 
 The idea is to give customers an easy way to shop for everyday groceries and traditional Ethiopian products such as injera, berbere, teff flour and Ethiopian coffee.
 
-This project also creates a foundation for connecting Girar Market with my previous Capstone project, Girar POS, in the future.
+I connected Girar Market with my previous Capstone project, Girar POS, so customers can order groceries and customized Ethiopian meals online while restaurant employees manage those orders from the desktop register.
 
 ## Features
 
@@ -99,12 +99,17 @@ For a new installation, execute these scripts in order:
 
 1. database/create_database_grocerystore.sql
 2. database/seed_girar_market.sql
+3. database/migrations/001_order_status.sql
+4. database/migrations/002_restaurant_ordering.sql
+5. database/migrations/003_restaurant_catalog.sql
 
 The first script creates the original grocery store database. The second adds the Girar Market catalog without intentionally overwriting existing products.
 
 **Warning:** The original database creation script drops the existing grocerystore database. Only run it for a fresh installation or after creating a verified backup.
 
-The completed catalog contains 87 products and 9 categories.
+The integrated database contains 87 grocery products, 11 restaurant products and 10 categories. The public grocery catalog displays only the 87 grocery products and 9 grocery categories.
+
+For an existing installation, back up the database and apply only the migrations that have not already been applied. Do not rerun the original database creation script or repeat completed migrations.
 
 ### 3. Configure the Backend
 
@@ -210,6 +215,8 @@ Security classes handle authentication, JWT validation and access permissions.
 | POST | /orders | Authenticated |
 
 ## Interesting Pieces of Code
+
+The examples in this section document the original standalone Capstone implementation. Some methods were extended during integration. Follow the source file links for the current implementation and see the integration guide for the new restaurant and POS functionality.
 
 ### 1. Product Search
 
@@ -384,6 +391,8 @@ The locking behavior was observed in the automated database test output. Full co
 
 ## Testing Results
 
+The following table records the original standalone milestone. The integrated release subsequently passed 61 backend automated tests, 101 POS automated tests, 10 working API checks and 10 manual working environment checks.
+
 | Test Area | Result |
 | --- | --- |
 | Java automated tests | 30 of 30 passed |
@@ -411,7 +420,7 @@ No functional defects were identified during the completed final regression chec
 - Saved products are stored locally in the browser.
 - The database contains two customer role naming conventions inherited from the starter and registration behavior.
 - The original Insomnia category count assertions do not reflect the expanded catalog.
-- Girar POS integration is not implemented in this standalone version.
+- Online orders currently support store pickup. Delivery and real payment processing are not implemented.
 - Strict Hibernate schema validation is disabled because of an unresolved schema mapping mismatch.
 - The historical credential audit was limited and is not a comprehensive security assessment.
 
@@ -475,6 +484,49 @@ I also learned how important it is to test individual features and then verify t
 This project was developed using the E Commerce API starter provided through the Java Development Academy.
 
 The original starter provided the foundation for the application. My work focused on completing the required and optional phases, fixing the assigned bugs, adding additional functionality and creating the Girar Market shopping experience.
+
+## Integrated Restaurant and POS Features
+
+Customers can browse groceries and restaurant meals from the same website. Restaurant meals can be customized by size, preparation, ingredients and extra portions.
+
+The backend calculates restaurant prices instead of trusting prices submitted by the browser. Identical customizations share a cart line, while different customizations remain separate.
+
+Grocery and restaurant items use the same shopping cart and checkout process.
+
+Restaurant employees can retrieve online orders through the Girar POS desktop application and advance them through these statuses:
+
+NEW -> ACCEPTED -> PREPARING -> READY -> COMPLETED
+
+### Integration Endpoints
+
+| Method | Endpoint | Access |
+| --- | --- | --- |
+| GET | /restaurant/menu | Public |
+| POST | /restaurant/quote | Public |
+| POST | /cart/restaurant/meals | Authenticated |
+| POST | /cart/restaurant/drinks | Authenticated |
+| POST | /cart/restaurant/sides | Authenticated |
+| PUT | /cart/restaurant/{cartItemId} | Authenticated |
+| DELETE | /cart/restaurant/{cartItemId} | Authenticated |
+| GET | /pos/orders | Admin |
+| GET | /pos/orders/{id} | Admin |
+| PATCH | /pos/orders/{id}/status | Admin |
+
+### Current Implementation
+
+- [Restaurant menu and pricing](src/main/java/org/yearup/controllers/RestaurantController.java)
+- [Customized shopping cart](src/main/java/org/yearup/controllers/RestaurantCartController.java)
+- [Shared checkout](src/main/java/org/yearup/service/OrderService.java)
+- [Online order management](src/main/java/org/yearup/service/PosOrderService.java)
+- [Order status rules](src/main/java/org/yearup/models/OrderStatus.java)
+- [Restaurant regression tests](src/test/java/org/yearup/service/RestaurantOrderingTest.java)
+
+### Related Projects
+
+- [Girar Market Storefront](https://github.com/nebiyumekonnen10/girar_market_client)
+- [Girar POS](https://github.com/nebiyumekonnen10/girar_pos)
+- [Integration Guide](docs/integration_guide.md)
+- [Future Improvements](docs/future_improvements.md)
 
 ## Author
 

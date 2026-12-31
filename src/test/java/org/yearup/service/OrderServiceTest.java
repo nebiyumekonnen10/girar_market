@@ -50,7 +50,7 @@ class OrderServiceTest
     }
 
     @Test
-    void checkoutSavesTheAddressAndOneLinePerProduct()
+    void pickupCheckoutSavesOneLinePerProduct()
     {
         saveProfile("100 Sample Street");
         int first = saveProduct("3.99");
@@ -63,10 +63,10 @@ class OrderServiceTest
         assertTrue(order.getOrderId() > 0);
         assertEquals(4, order.getUserId());
         assertNotNull(order.getDate());
-        assertEquals("100 Sample Street", order.getAddress());
-        assertEquals("Seattle", order.getCity());
-        assertEquals("WA", order.getState());
-        assertEquals("98101", order.getZip());
+        assertEquals("", order.getAddress());
+        assertEquals("", order.getCity());
+        assertEquals("", order.getState());
+        assertEquals("", order.getZip());
         assertEquals(0, order.getShippingAmount().signum());
         assertEquals(1, orders.count());
         List<OrderLineItem> saved = lines.findAll();
@@ -111,14 +111,40 @@ class OrderServiceTest
     }
 
     @Test
-    void addressTooLongForOrderIsRejected()
+    void longProfileAddressDoesNotPreventPickup()
     {
-        saveProfile("x".repeat(101));
+        String address = "x".repeat(101);
+        saveProfile(address);
         addItem(4, saveProduct("3.99"), 1);
-        assertThrows(OrderService.CheckoutException.class, () -> service.checkout(4));
-        assertEquals(0, orders.count());
-        assertEquals(1, carts.findByUserId(4).size());
+
+        Order order = service.checkout(4);
+
+        assertEquals("", order.getAddress());
+        assertEquals(1, orders.count());
+        assertEquals(1, lines.count());
+        assertTrue(carts.findByUserId(4).isEmpty());
+        assertEquals(address, profiles.findById(4).orElseThrow().getAddress());
     }
+
+    @Test
+    void pickupDoesNotRequireAnAddress()
+    {
+        saveProfile("");
+        addItem(4, saveProduct("3.99"), 1);
+
+        Order order = service.checkout(4);
+
+        assertTrue(order.getOrderId() > 0);
+        assertEquals("", order.getAddress());
+        assertEquals("", order.getCity());
+        assertEquals("", order.getState());
+        assertEquals("", order.getZip());
+        assertEquals(0, order.getShippingAmount().signum());
+        assertEquals(1, orders.count());
+        assertEquals(1, lines.count());
+        assertTrue(carts.findByUserId(4).isEmpty());
+    }
+
 
     // Let the service own the transaction so we can check the database after rollback.
     @Test

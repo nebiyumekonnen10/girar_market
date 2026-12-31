@@ -19,7 +19,10 @@ public class CategoryService
     public List<Category> getAllCategories()
     {
         // get all categories
-        return categoryRepository.findAll();
+        return categoryRepository.findAll()
+                .stream()
+                .filter(category -> !"Restaurant".equalsIgnoreCase(category.getName()))
+                .toList();
     }
 
     public Category getById(int categoryId)

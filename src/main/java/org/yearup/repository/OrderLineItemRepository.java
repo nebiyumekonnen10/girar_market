@@ -3,6 +3,11 @@ package org.yearup.repository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.yearup.models.OrderLineItem;
 
-public interface OrderLineItemRepository extends JpaRepository<OrderLineItem, Integer>
-{
+import java.util.List;
+
+public interface OrderLineItemRepository
+        extends JpaRepository<OrderLineItem, Integer> {
+
+    List<OrderLineItem> findByOrderIdOrderByOrderLineItemIdAsc(
+            int orderId);
 }

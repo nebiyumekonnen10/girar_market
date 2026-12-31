@@ -37,6 +37,9 @@ public class ShoppingCartService
             ShoppingCartItem item = new ShoppingCartItem();
             item.setProduct(product);
             item.setQuantity(row.getQuantity());
+            item.setCartItemId(row.getCartItemId());
+            item.setCustomization(row.getCustomization());
+            item.setCustomUnitPrice(row.getCustomUnitPrice());
             cart.add(item);
         }
 
@@ -46,12 +49,13 @@ public class ShoppingCartService
     @Transactional
     public ShoppingCart addProduct(int userId, int productId)
     {
-        if (productService.getById(productId) == null)
+        Product product = productService.getById(productId);
+        if (product == null || product.isRestaurant())
         {
             return null;
         }
 
-        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+CartItem row = shoppingCartRepository.findByUserIdAndProductIdAndVariantKey(userId, productId, "");
         if (row == null)
         {
             row = new CartItem();
@@ -71,7 +75,13 @@ public class ShoppingCartService
     @Transactional
     public ShoppingCart updateQuantity(int userId, int productId, int quantity)
     {
-        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        Product selected = productService.getById(productId);
+        if (selected != null && selected.isRestaurant())
+        {
+            return null;
+        }
+
+        CartItem row = shoppingCartRepository.findByUserIdAndProductIdAndVariantKey(userId, productId, "");
         if (row == null)
         {
             return null;
@@ -90,7 +100,13 @@ public class ShoppingCartService
     @Transactional
     public ShoppingCart removeProduct(int userId, int productId)
     {
-        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        Product selected = productService.getById(productId);
+        if (selected != null && selected.isRestaurant())
+        {
+            return null;
+        }
+
+        CartItem row = shoppingCartRepository.findByUserIdAndProductIdAndVariantKey(userId, productId, "");
 
         if (row != null)
         {
